@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="car_list" model="ir.ui.view">
+        <field name="name">Mashinalar ro'yxati</field>
+        <field name="model">ecommerce.car</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="id"/>
+                <field name="name"/>
+                <field name="description"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="car_form" model="ir.ui.view">
+        <field name="name">Mashina qo'shish/o'zgartirish formasi</field>
+        <field name="model">ecommerce.car</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group string="Umumiy ma'lumotlar">
+                            <field name="id"/>
+                            <field name="name"/>
+                        </group>
+                        <group string="Qo'shimcha ma'lumot">
+                            <field name="description"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Detallar">
+                            <field name="detail_ids">
+                                <list editable="bottom">
+                                    <field name="name"/>
+                                    <field name="create_date"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="car_action" model="ir.actions.act_window">
+        <field name="name">Mashinalar</field>
+        <field name="res_model">ecommerce.car</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="car_menu" name="Cars" action="car_action"/>
+</odoo>

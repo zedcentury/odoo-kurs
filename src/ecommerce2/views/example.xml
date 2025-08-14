@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!-- =================== AUTHOR =================== -->
+    <!-- list -->
+    <record id="view_library_author_list" model="ir.ui.view">
+        <field name="name">library.author.list</field>
+        <field name="model">library.author</field>
+        <field name="arch" type="xml">
+            <list string="Authors" default_order="name">
+                <field name="name"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form (with notebook: Books) -->
+    <record id="view_library_author_form" model="ir.ui.view">
+        <field name="name">library.author.form</field>
+        <field name="model">library.author</field>
+        <field name="arch" type="xml">
+            <form string="Author">
+                <sheet>
+                    <group>
+                        <field name="name" required="1"/>
+                    </group>
+                    <notebook>
+                        <page string="Books">
+                            <field name="book_ids">
+                                <list editable="bottom" string="Books">
+                                    <field name="name" required="1"/>
+                                </list>
+                                <!--                                <form string="Book">-->
+                                <!--                                    <sheet>-->
+                                <!--                                        <group>-->
+                                <!--                                            <field name="name" required="1"/>-->
+                                <!--                                            <field name="author_id" readonly="1"/>-->
+                                <!--                                            <field name="student_ids" widget="many2many_tags"/>-->
+                                <!--                                        </group>-->
+                                <!--                                    </sheet>-->
+                                <!--                                </form>-->
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Search -->
+    <record id="view_library_author_search" model="ir.ui.view">
+        <field name="name">library.author.search</field>
+        <field name="model">library.author</field>
+        <field name="arch" type="xml">
+            <search string="Search Authors">
+                <field name="name"/>
+                <filter name="has_books" string="With Books" domain="[('book_ids','!=',False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_library_author" model="ir.actions.act_window">
+        <field name="name">Authors</field>
+        <field name="res_model">library.author</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create the first author</p>
+        </field>
+    </record>
+
+
+    <!-- =================== BOOK =================== -->
+    <!-- list -->
+    <record id="view_library_book_list" model="ir.ui.view">
+        <field name="name">library.book.list</field>
+        <field name="model">library.book</field>
+        <field name="arch" type="xml">
+            <list string="Books" default_order="name">
+                <field name="name"/>
+                <field name="author_id"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form -->
+    <record id="view_library_book_form" model="ir.ui.view">
+        <field name="name">library.book.form</field>
+        <field name="model">library.book</field>
+        <field name="arch" type="xml">
+            <form string="Book">
+                <sheet>
+                    <group>
+                        <field name="name" required="1"/>
+                        <field name="author_id"/>
+                    </group>
+                    <notebook>
+                        <page string="Borrowers">
+                            <group>
+                                <field name="student_ids" widget="many2many_tags" options="{'no_create_edit': True}"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Search -->
+    <record id="view_library_book_search" model="ir.ui.view">
+        <field name="name">library.book.search</field>
+        <field name="model">library.book</field>
+        <field name="arch" type="xml">
+            <search string="Search Books">
+                <field name="name"/>
+                <field name="author_id"/>
+                <filter name="no_author" string="Without Author" domain="[('author_id','=',False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_library_book" model="ir.actions.act_window">
+        <field name="name">Books</field>
+        <field name="res_model">library.book</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Add your first book</p>
+        </field>
+    </record>
+
+
+    <!-- =================== STUDENT =================== -->
+    <!-- list -->
+    <record id="view_library_student_list" model="ir.ui.view">
+        <field name="name">library.student.list</field>
+        <field name="model">library.student</field>
+        <field name="arch" type="xml">
+            <list string="Students" default_order="name">
+                <field name="name"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form -->
+    <record id="view_library_student_form" model="ir.ui.view">
+        <field name="name">library.student.form</field>
+        <field name="model">library.student</field>
+        <field name="arch" type="xml">
+            <form string="Student">
+                <sheet>
+                    <group>
+                        <field name="name" required="1"/>
+                    </group>
+                    <notebook>
+                        <page string="Borrowed Books">
+                            <group>
+                                <field name="borrowed_book_ids" widget="many2many_tags"
+                                       options="{'no_create_edit': True}"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Search -->
+    <record id="view_library_student_search" model="ir.ui.view">
+        <field name="name">library.student.search</field>
+        <field name="model">library.student</field>
+        <field name="arch" type="xml">
+            <search string="Search Students">
+                <field name="name"/>
+                <filter name="has_borrowed" string="Has Borrowed Books" domain="[('borrowed_book_ids','!=',False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_library_student" model="ir.actions.act_window">
+        <field name="name">Students</field>
+        <field name="res_model">library.student</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Add the first student</p>
+        </field>
+    </record>
+
+
+    <!-- =================== MENUS =================== -->
+    <menuitem id="menu_library_root" name="Library" sequence="40">
+        <menuitem id="menu_library_author"
+              name="Authors"
+              action="action_library_author"
+              sequence="50"/>
+
+    <menuitem id="menu_library_book"
+              name="Books"
+              action="action_library_book"
+              sequence="20"/>
+
+    <menuitem id="menu_library_student"
+              name="Students"
+              action="action_library_student"
+              sequence="30"/>
+    </menuitem>
+
+</odoo>

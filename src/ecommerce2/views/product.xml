@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- TREE (List) view -->
+    <record id="view_ecommerce_product_tree" model="ir.ui.view">
+        <field name="name">ecommerce.product.tree</field>
+        <field name="model">ecommerce.product</field>
+        <field name="arch" type="xml">
+            <list string="Products" default_order="name">
+                <field name="name"/>
+                <field name="category_id"/>
+                <field name="description"/>
+                <field name="tag_ids" widget="many2many_tags"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- FORM view -->
+    <record id="view_ecommerce_product_form" model="ir.ui.view">
+        <field name="name">ecommerce.product.form</field>
+        <field name="model">ecommerce.product</field>
+        <field name="arch" type="xml">
+            <form string="Product">
+                <sheet>
+                    <group>
+                        <field name="name" required="1"/>
+                        <field name="category_id"/>
+                        <field name="description"/>
+                        <field name="tag_ids" widget="many2many_tags"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- SEARCH view -->
+    <record id="view_ecommerce_product_search" model="ir.ui.view">
+        <field name="name">ecommerce.product.search</field>
+        <field name="model">ecommerce.product</field>
+        <field name="arch" type="xml">
+            <search string="Search Products">
+                <field name="name"/>
+                <field name="category_id"/>
+                <field name="description"/>
+                <filter name="has_category" string="With Category" domain="[('category_id','!=',False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_ecommerce_product" model="ir.actions.act_window">
+        <field name="name">Products</field>
+        <field name="res_model">ecommerce.product</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first product
+            </p>
+        </field>
+    </record>
+
+    <!-- Menyular -->
+    <!-- E-Commerce ildiz menyusi (agar category faylida allaqachon bo'lsa, parent="menu_ecommerce_root" qilib qo'yiladi) -->
+    <menuitem id="menu_ecommerce_root"
+              name="E-Commerce"
+              sequence="50"/>
+
+    <menuitem id="menu_ecommerce_product"
+              name="Products"
+              parent="menu_ecommerce_root"
+              action="action_ecommerce_product"
+              sequence="20"/>
+</odoo>

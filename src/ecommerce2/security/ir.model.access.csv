@@ -1,0 +1,11 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_ecommerce_category_user,ecommerce.category user,model_ecommerce_category,base.group_user,1,1,1,1
+access_ecommerce_product_user,ecommerce.product user,model_ecommerce_product,base.group_user,1,1,1,1
+access_ecommerce_tag_user,ecommerce.tag user,model_ecommerce_tag,base.group_user,1,1,1,1
+access_library_author_user,library.author user,model_library_author,base.group_user,1,1,1,1
+access_library_book_user,library.book user,model_library_book,base.group_user,1,1,1,1
+access_library_student_user,library.student user,model_library_student,base.group_user,1,1,1,1
+
+
+access_ecommerce_car,Mashinalar bo'yicha oddiy foydalanuvchiga huquq,model_ecommerce_car,base.group_user,1,1,1,1
+access_ecommerce_car_detail,Mashina detallari bo'yicha oddiy foydalanuvchiga huquq,model_ecommerce_car_detail,base.group_user,1,1,1,1
