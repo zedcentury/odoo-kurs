@@ -1,0 +1,60 @@
+<odoo>
+  <data>
+    <!-- explicit list view definition -->
+<!--
+    <record model="ir.ui.view" id="country.list">
+      <field name="name">country list</field>
+      <field name="model">country.country</field>
+      <field name="arch" type="xml">
+        <list>
+          <field name="name"/>
+          <field name="value"/>
+          <field name="value2"/>
+        </list>
+      </field>
+    </record>
+-->
+
+    <!-- actions opening views on models -->
+<!--
+    <record model="ir.actions.act_window" id="country.action_window">
+      <field name="name">country window</field>
+      <field name="res_model">country.country</field>
+      <field name="view_mode">list,form</field>
+    </record>
+-->
+
+    <!-- server action to the one above -->
+<!--
+    <record model="ir.actions.server" id="country.action_server">
+      <field name="name">country server</field>
+      <field name="model_id" ref="model_country_country"/>
+      <field name="state">code</field>
+      <field name="code">
+        action = {
+          "type": "ir.actions.act_window",
+          "view_mode": "list,form",
+          "res_model": model._name,
+        }
+      </field>
+    </record>
+-->
+
+    <!-- Top menu item -->
+<!--
+    <menuitem name="country" id="country.menu_root"/>
+-->
+    <!-- menu categories -->
+<!--
+    <menuitem name="Menu 1" id="country.menu_1" parent="country.menu_root"/>
+    <menuitem name="Menu 2" id="country.menu_2" parent="country.menu_root"/>
+-->
+    <!-- actions -->
+<!--
+    <menuitem name="List" id="country.menu_1_list" parent="country.menu_1"
+              action="country.action_window"/>
+    <menuitem name="Server to list" id="country" parent="country.menu_2"
+              action="country.action_server"/>
+-->
+  </data>
+</odoo>
