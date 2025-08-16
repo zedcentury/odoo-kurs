@@ -8,6 +8,7 @@
                 <field name="id"/>
                 <field name="name"/>
                 <field name="description"/>
+                <field name="detail_count"/>
             </list>
         </field>
     </record>
@@ -25,6 +26,7 @@
                         </group>
                         <group string="Qo'shimcha ma'lumot">
                             <field name="description"/>
+                            <field name="detail_count"/>
                         </group>
                     </group>
                     <notebook>
@@ -32,6 +34,7 @@
                             <field name="detail_ids">
                                 <list editable="bottom">
                                     <field name="name"/>
+                                    <field name="color"/>
                                     <field name="create_date"/>
                                 </list>
                             </field>

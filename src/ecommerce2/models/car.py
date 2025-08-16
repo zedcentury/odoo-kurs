@@ -1,4 +1,4 @@
-from odoo import models, fields
+from odoo import models, fields, api
 
 
 
@@ -9,6 +9,12 @@ class Car(models.Model):
     name = fields.Char()
     description = fields.Text()
     detail_ids = fields.One2many("ecommerce.car.detail", "car_id")
+    detail_count = fields.Integer(compute="_compute_detail_count", store=True)
+
+    @api.depends("detail_ids.color")
+    def _compute_detail_count(self):
+        for record in self:
+            record.detail_count = len(record.detail_ids.filtered(lambda x: x.color == "red"))
 
 
 class CarDetail(models.Model):
@@ -17,3 +23,7 @@ class CarDetail(models.Model):
 
     car_id = fields.Many2one("ecommerce.car")
     name = fields.Char()
+    color = fields.Selection([
+        ("red", "Red"),
+        ("white", "White")
+    ])
