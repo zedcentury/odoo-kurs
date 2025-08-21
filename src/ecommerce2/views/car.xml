@@ -18,6 +18,10 @@
         <field name="model">ecommerce.car</field>
         <field name="arch" type="xml">
             <form>
+                <header>
+                    <button type="object" name="count_details" string="Button 1" class="btn-primary"/>
+                    <button type="object" name="count_details" string="Button 2"/>
+                </header>
                 <sheet>
                     <group>
                         <group string="Umumiy ma'lumotlar">
