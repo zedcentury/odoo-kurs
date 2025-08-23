@@ -1,6 +1,7 @@
 import random
 
-from odoo import models, fields, api
+from odoo import models, fields, api, Command
+from odoo.exceptions import ValidationError
 
 
 class Car(models.Model):
@@ -8,6 +9,7 @@ class Car(models.Model):
     _description = "Car"
 
     name = fields.Char()
+    model = fields.Char()
     description = fields.Text()
     detail_ids = fields.One2many("ecommerce.car.detail", "car_id")
     detail_count = fields.Integer(compute="_compute_detail_count", store=True)
@@ -18,8 +20,6 @@ class Car(models.Model):
     @api.depends("detail_ids.color")
     def _compute_detail_count(self):
         for record in self:
-            print(record.description)
-
             record.detail_count = len(record.detail_ids)
 
     def _compute_detail_text(self):
@@ -67,6 +67,46 @@ class Car(models.Model):
         # details = self.env["ecommerce.car.detail"].search([("car_id", "=", self.id)])
         # details.unlink()
 
+    def delete_red_details(self):
+        details = self.env["ecommerce.car.detail"].search([("color", "=", "red")])
+
+        if len(details) == 0:
+            raise ValidationError("Qizil rangli detallar yo'q")
+
+        details.unlink()
+
+    black_detail_ids = fields.Many2many("ecommerce.car.detail", compute="_compute_black_detail_ids")
+
+    def _compute_black_detail_ids(self):
+        for record in self:
+            black_details = self.env["ecommerce.car.detail"].search([("color", "=", "black")])
+            black_detail_ids = black_details.ids  # [1, 3, 6, 20]
+
+            # record.black_detail_ids = [
+            #     Command.set(black_detail_ids)
+            # ]
+
+            record.black_detail_ids = [
+                Command.link(black_detail_id) for black_detail_id in black_detail_ids if black_detail_id % 2 == 0
+            ]
+
+            # record.black_detail_ids = [
+            #     Command.link(black_detail_ids[0])
+            # ]
+
+    # _sql_constraints = [
+    #     ("name_unique", "UNIQUE (name, model)", "Nom va model birgalikda takrorlanmas bo'lishi kerak")
+    # ]
+
+    @api.constrains("name", "model")
+    def _check_name_and_model_are_unique(self):
+        for record in self:
+            car_count = self.env["ecommerce.car"].search_count(
+                [("name", "=", record.name), ("model", "=", record.model)])
+            if car_count > 1:
+                raise ValidationError("Nom va model birgalikda takrorlanmas bo'lishi kerak")
+
+            # print("car_count:", car_count)
 
 
 class CarDetail(models.Model):
@@ -83,9 +123,10 @@ class CarDetail(models.Model):
         ("black", "Black")
     ])
 
-    car_name = fields.Char(compute="_compute_car_name", store=True)
-
-    @api.depends("car_id.name")
-    def _compute_car_name(self):
-        for record in self:
-            record.car_name = record.car_id.name
+    car_name = fields.Char(related="car_id.name", store=True)
+    # car_name = fields.Char(compute="_compute_car_name", store=True)
+    #
+    # @api.depends("car_id.name")
+    # def _compute_car_name(self):
+    #     for record in self:
+    #         record.car_name = record.car_id.name

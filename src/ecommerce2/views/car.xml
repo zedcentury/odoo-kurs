@@ -7,6 +7,7 @@
             <list>
                 <field name="id"/>
                 <field name="name"/>
+                <field name="model"/>
                 <field name="description"/>
                 <field name="detail_count"/>
             </list>
@@ -20,13 +21,14 @@
             <form>
                 <header>
                     <button type="object" name="count_details" string="Button 1" class="btn-primary"/>
-                    <button type="object" name="count_details" string="Button 2"/>
+                    <button type="object" name="delete_red_details" string="Delete red details" confirm="Haqiqatdan ham o'chirmoqchimisan?"/>
                 </header>
                 <sheet>
                     <group>
                         <group string="Umumiy ma'lumotlar">
                             <field name="id"/>
                             <field name="name"/>
+                            <field name="model"/>
                         </group>
                         <group string="Qo'shimcha ma'lumot">
                             <field name="description"/>
@@ -37,6 +39,17 @@
                         <page string="Detallar">
                             <field name="detail_ids">
                                 <list editable="bottom">
+                                    <field name="id"/>
+                                    <field name="name"/>
+                                    <field name="color"/>
+                                    <field name="create_date"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Qora detallar">
+                            <field name="black_detail_ids">
+                                <list editable="bottom">
+                                    <field name="id"/>
                                     <field name="name"/>
                                     <field name="color"/>
                                     <field name="create_date"/>
