@@ -1,7 +1,10 @@
 import random
 
 from odoo import models, fields, api, Command
+from odoo.addons.ecommerce2.const import cars
 from odoo.exceptions import ValidationError
+
+
 
 
 class Car(models.Model):
@@ -16,6 +19,20 @@ class Car(models.Model):
 
     detail_text = fields.Char(compute="_compute_detail_text")
     detail_text2 = fields.Char(compute="_compute_detail_text2")
+
+    def generate_data(self):
+        for car in cars:
+            car = self.env["ecommerce.car"].create({
+                "name": car,
+                "model": "Model"
+            })
+
+            random_number = random.randint(10, 50)
+            for j in range(random_number):
+                self.env["ecommerce.car.detail"].create({
+                    "car_id": car.id,
+                    "name": f"Detal {i} {j}"
+                })
 
     @api.depends("detail_ids.color")
     def _compute_detail_count(self):
@@ -32,8 +49,15 @@ class Car(models.Model):
 
     def _compute_detail_text2(self):
         for record in self:
-            record.detail_text2 = ", ".join([detail.name for detail in self.env["ecommerce.car.detail"].search(
+            # record.detail_text2 = ", ".join([detail.name for detail in self.env["ecommerce.car.detail"].search(
+            #     domain=[("car_id", "=", record.id)])])
+
+            print()
+
+            print([detail.name for detail in self.env["ecommerce.car.detail"].search(
                 domain=[("car_id", "=", record.id)])])
+
+            record.detail_text2 = self.env["ecommerce.car.detail"].search_count(domain=[("car_id", "=", record.id)])
 
     def count_details(self):
         pass

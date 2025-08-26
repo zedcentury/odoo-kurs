@@ -22,6 +22,7 @@
                 <header>
                     <button type="object" name="count_details" string="Button 1" class="btn-primary"/>
                     <button type="object" name="delete_red_details" string="Delete red details" confirm="Haqiqatdan ham o'chirmoqchimisan?"/>
+                    <button type="object" name="generate_data" string="Generate data"/>
                 </header>
                 <sheet>
                     <group>

@@ -1,0 +1,22 @@
+cars = [
+    "Toyota Corolla", "Honda Civic", "Hyundai Elantra", "Kia Cerato", "Chevrolet Malibu",
+    "Nissan Altima", "Mazda 3", "Volkswagen Golf", "Ford Focus", "Skoda Octavia",
+    "Toyota Camry", "Honda Accord", "Hyundai Sonata", "Kia K5", "Chevrolet Impala",
+    "Nissan Maxima", "Mazda 6", "Volkswagen Passat", "Ford Mondeo", "Skoda Superb",
+    "Toyota RAV4", "Honda CR-V", "Hyundai Tucson", "Kia Sportage", "Chevrolet Equinox",
+    "Nissan Rogue", "Mazda CX-5", "Volkswagen Tiguan", "Ford Escape", "Skoda Kodiaq",
+    "Toyota Highlander", "Honda Pilot", "Hyundai Santa Fe", "Kia Sorento", "Chevrolet Traverse",
+    "Nissan Pathfinder", "Mazda CX-9", "Volkswagen Atlas", "Ford Explorer", "Skoda Kamiq",
+    "Toyota Yaris", "Honda Fit", "Hyundai i20", "Kia Rio", "Chevrolet Spark",
+    "Nissan Micra", "Mazda 2", "Volkswagen Polo", "Ford Fiesta", "Skoda Fabia",
+    "Toyota Prius", "Honda Insight", "Hyundai Ioniq", "Kia Niro", "Chevrolet Bolt",
+    "Nissan Leaf", "Mazda MX-30", "Volkswagen ID.3", "Ford Mustang Mach-E", "Skoda Enyaq",
+    "Toyota Land Cruiser", "Honda HR-V", "Hyundai Creta", "Kia Seltos", "Chevrolet Tahoe",
+    "Nissan Patrol", "Mazda CX-30", "Volkswagen T-Roc", "Ford Bronco", "Skoda Scala",
+    "Toyota Hilux", "Honda Ridgeline", "Hyundai Santa Cruz", "Kia Telluride", "Chevrolet Silverado",
+    "Nissan Navara", "Mazda BT-50", "Volkswagen Amarok", "Ford F-150", "Skoda Rapid",
+    "BMW 3 Series", "BMW 5 Series", "Mercedes-Benz C-Class", "Mercedes-Benz E-Class", "Audi A4",
+    "Audi A6", "Lexus ES", "Lexus RX", "Subaru Outback", "Subaru Forester",
+    "Renault Duster", "Renault Logan", "Peugeot 3008", "Peugeot 508", "Mitsubishi Outlander",
+    "Mitsubishi Lancer", "Geely Coolray", "Chery Tiggo 7", "BYD Atto 3", "Tesla Model 3"
+]
