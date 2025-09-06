@@ -6,8 +6,15 @@ class Customer(models.Model):
     _description = "Customer"
     # _rec_name = "short_name"
 
-    full_name = fields.Char(required=True)
+    full_name = fields.Char(required=True, string="Full Name")
     short_name = fields.Char()
+    status = fields.Selection([
+        ('auth', 'Auth'),
+        ('no_auth', 'No Auth'),
+    ], default='no_auth')
+    age = fields.Integer(default=20)
+    sequence = fields.Integer()
+    is_active = fields.Boolean()
 
     def _compute_display_name(self):
         for record in self:
