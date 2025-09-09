@@ -1,2 +1,6 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
 access_order_customer,order.customer,model_order_customer,base.group_user,1,1,1,1
+access_order_order,order.order,model_order_order,base.group_user,1,1,1,1
+access_order_country,order.country,model_order_country,base.group_user,1,1,1,1
+access_order_state,order.state,model_order_state,base.group_user,1,1,1,1
+access_order_district,order.district,model_order_district,base.group_user,1,1,1,1
