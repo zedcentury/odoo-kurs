@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <record id="view_order_form" model="ir.ui.view">
+            <field name="name">Order Form Inherit</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sale.view_order_form"/>
+            <field name="arch" type="xml">
+                <!--                <xpath expr="//field[@name='payment_term_id']" position="after">-->
+                <!--                    <field name="custom_margin"/>-->
+                <!--                </xpath>-->
+
+                <!--                <xpath expr="//form/sheet/group/group[2]/*" position="before">-->
+                <!--                    <field name="custom_margin"/>-->
+                <!--                </xpath>-->
+
+                <xpath expr="//form/sheet/group/group[2]" position="inside">
+                    <field name="custom_margin"/>
+                </xpath>
+
+                <xpath expr="//list/field[@name='price_unit']" position="before">
+                    <field name="product_standard_price"/>
+                </xpath>
+
+                <xpath expr="//list/field[@name='price_subtotal']" position="attributes">
+                    <attribute name="widget">char</attribute>
+                </xpath>
+
+                <xpath expr="//field[@name='date_order']" position="attributes">
+                    <attribute name="widget">remaining_days</attribute>
+                    <attribute name="readonly">1</attribute>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="sale_view_inherit123" model="ir.ui.view">
+            <field name="name">Order Crm Form Inherit</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sale_crm.sale_view_inherit123"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='opportunity_id']" position="attributes">
+                    <attribute name="invisible">True</attribute>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>
