@@ -22,18 +22,26 @@
             <field name="arch" type="xml">
                 <form>
                     <header>
-                        <button type="object" name="action_identification" string="Identificate" invisible="is_identification" confirm="Are you sure want to idetificate?"/>
-                        <button type="object" name="action_identification" string="Identificate" invisible="is_identification"/>
-                        <button type="object" name="action_unidentification" string="Unidentificate" invisible="not is_identification"/>
-                        <button type="object" name="action_set_archive" string="Archive" invisible="state == 'archive'"/>
-                        <button type="object" name="action_set_unarchive" string="Unarchive" invisible="state != 'archive'"/>
+                        <button type="object" name="action_identification" string="Identificate"
+                                invisible="is_identification" confirm="Are you sure want to idetificate?"/>
+                        <button type="object" name="action_identification" string="Identificate"
+                                invisible="is_identification"/>
+                        <button type="object" name="action_unidentification" string="Unidentificate"
+                                invisible="not is_identification"/>
+                        <button type="object" name="action_set_archive" string="Archive"
+                                invisible="state == 'archive'"/>
+                        <button type="object" name="action_set_unarchive" string="Unarchive"
+                                invisible="state != 'archive'"/>
 
-                        <field name="state" widget="statusbar" statusbar_visible="new,potensial,loyal" options="{'clickable': 1}" invisible="state == 'archive'"/>
-                        <field name="state" widget="statusbar" statusbar_visible="new,potensial,loyal,archive" options="{'clickable': 1}" invisible="state != 'archive'"/>
+                        <field name="state" widget="statusbar" statusbar_visible="new,potensial,loyal"
+                               options="{'clickable': 1}" invisible="state == 'archive'"/>
+                        <field name="state" widget="statusbar" statusbar_visible="new,potensial,loyal,archive"
+                               options="{'clickable': 1}" invisible="state != 'archive'"/>
                     </header>
                     <sheet>
                         <widget name="web_ribbon" title="New" bg_color="bg-primary" invisible="state != 'new'"/>
-                        <widget name="web_ribbon" title="Potensial" bg_color="bg-info" invisible="state != 'potensial'"/>
+                        <widget name="web_ribbon" title="Potensial" bg_color="bg-info"
+                                invisible="state != 'potensial'"/>
                         <widget name="web_ribbon" title="Loyal" bg_color="bg-success" invisible="state != 'loyal'"/>
                         <group>
                             <group>
@@ -41,11 +49,13 @@
                                 <field name="country_id"/>
                                 <field name="state_id" context="{'default_country_id': country_id}"/>
                                 <field name="district_id" context="{'default_state_id': state_id}"/>
-                                <field name="is_identification" widget="boolean_toggle" readonly="True" invisible="True"/>
+                                <field name="is_identification" widget="boolean_toggle" readonly="True"
+                                       invisible="True"/>
                             </group>
                             <group>
                                 <field name="is_greater_than_18"/>
-                                <field name="short_name" readonly="False" required="True" invisible="is_greater_than_18"/>
+                                <field name="short_name" readonly="False" required="True"
+                                       invisible="is_greater_than_18"/>
                             </group>
                         </group>
                         <notebook>
@@ -68,10 +78,53 @@
             </field>
         </record>
 
+        <record id="customer_search" model="ir.ui.view">
+            <field name="name">customer_search</field>
+            <field name="model">order.customer</field>
+            <field name="arch" type="xml">
+                <search>
+                    <!--Simple Search-->
+                    <field name="full_name" string="Name"
+                           filter_domain="['|', ('full_name', 'ilike', self), ('short_name', 'ilike', self)]"/>
+
+                    <!--Filters-->
+                    <filter name="authenticated_customers" string="Authenticated" domain="[('status','=','auth')]"/>
+                    <filter name="unauthenticated_customers" string="Unauthenticated"
+                            domain="[('status','=','no_auth')]"/>
+
+                    <separator/>
+
+                    <filter name="active_customers" string="Active" domain="[('is_active','=', True)]"/>
+                    <filter name="inactive_customers" string="Inactive" domain="[('is_active','=', False)]"/>
+
+                    <!--Group by-->
+                    <group>
+                        <filter name="group_by_country_id" string="Country" context="{'group_by': 'country_id'}"/>
+                        <filter name="group_by_state_id" string="State" context="{'group_by': 'state_id'}"/>
+                    </group>
+
+                    <!--SearchPanel-->
+                    <searchpanel>
+                        <field name="status" icon="fa-flag" enable_counters="1"/>
+                    </searchpanel>
+                </search>
+            </field>
+        </record>
+
         <record id="customer_action" model="ir.actions.act_window">
             <field name="name">Customers</field>
             <field name="res_model">order.customer</field>
-            <field name="view_mode">list,form</field>
+            <field name="view_mode">list,form,search</field>
+            <field name="view_id" ref="customer_list"/>
+            <field name="search_view_id" ref="customer_search"/>
+            <field name="context">
+                {
+                    'search_default_inactive_customers': True,
+                    'search_default_unauthenticated_customers': True,
+                    'search_default_group_by_country_id': True,
+                    'search_default_group_by_state_id': True,
+                }
+            </field>
         </record>
 
         <menuitem id="customer_menu" name="Customer" action="customer_action"/>
