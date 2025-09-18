@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <record id="product_price_change_form" model="ir.ui.view">
+            <field name="name">product_price_change_form</field>
+            <field name="model">cm.product.price.change.wizard</field>
+            <field name="arch" type="xml">
+                <form>
+                    <group>
+                        <field name="product_id" invisible="1"/>
+                        <field name="percent"/>
+                    </group>
+                    <footer>
+                        <button type="object" name="action_apply" string="Apply" class="btn-primary"/>
+                        <button type="object" special="cancel" string="Cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+    </data>
+</odoo>

@@ -1,2 +1,7 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
-access_custom_margin_custom_margin,custom_margin.custom_margin,model_custom_margin_custom_margin,base.group_user,1,1,1,1
+access_custom_margin_product,access_custom_margin_product,model_cm_product,base.group_user,1,1,1,1
+access_custom_margin_product_detail,access_custom_margin_product_detail,model_cm_product_detail,base.group_user,1,1,1,1
+access_custom_margin_cm_product_price_change_wizard,access_custom_margin_cm_product_price_change_wizard,model_cm_product_price_change_wizard,base.group_user,1,1,1,1
+
+access_cm_check_publish_wizard_user,cm.check.publish.wizard,model_cm_check_publish_wizard,base.group_user,1,1,1,1
+access_cm_check_publish_line_wizard_user,cm.check.publish.line.wizard,model_cm_check_publish_line_wizard,base.group_user,1,1,1,1

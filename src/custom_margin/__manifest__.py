@@ -22,12 +22,15 @@ Long description of module's purpose
 
     # always loaded
     'data': [
-        # 'security/ir.model.access.csv',
+        'security/ir.model.access.csv',
         'views/views.xml',
         'views/templates.xml',
-        'views/sale_order.xml'
+        'views/sale_order.xml',
+        'views/product.xml',
+
+        'wizard/product_price_change.xml',
+        'wizard/check_publish.xml'
     ],
-    # only loaded in demonstration mode
     'demo': [
         'demo/demo.xml',
     ],
