@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <record id="task_quick_create_form" model="ir.ui.view">
+            <field name="name">task_quick_create_form</field>
+            <field name="model">uic.task</field>
+            <field name="arch" type="xml">
+                <form>
+                    <group>
+                        <field name="name"/>
+                        <field name="description"/>
+                        <field name="plan_hours"/>
+                    </group>
+                </form>
+            </field>
+        </record>
+
+        <record id="task_kanban" model="ir.ui.view">
+            <field name="name">task_kanban</field>
+            <field name="model">uic.task</field>
+            <field name="arch" type="xml">
+                <kanban default_group_by="stage_id" records_draggable="1" quick_create="1" quick_create_view="uic_task.task_quick_create_form">
+                    <field name="name"/>
+                    <field name="description"/>
+                    <field name="priority"/>
+
+                    <progressbar field="status"
+                                 colors='{"not_started": "danger", "started": "info", "finished": "success"}'
+                                 sum_field="plan_hours"/>
+
+                    <templates>
+                        <t t-name="card">
+                            <div>
+                                <strong>
+                                    <field name="name"/>
+                                </strong>
+                            </div>
+                            <div>
+                                <field name="description"/>
+                            </div>
+                            <div>
+                                <field name="priority" widget="priority"/>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+
+        <record id="task_form" model="ir.ui.view">
+            <field name="name">task_form</field>
+            <field name="model">uic.task</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <field name="name"/>
+                            <field name="description"/>
+                            <field name="status"/>
+                            <field name="stage_id"/>
+                            <field name="plan_hours"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="task_action" model="ir.actions.act_window">
+            <field name="name">Tasks</field>
+            <field name="res_model">uic.task</field>
+            <field name="view_mode">kanban,form</field>
+            <field name="view_id" ref="uic_task.task_kanban"/>
+        </record>
+
+        <menuitem id="task_menu" name="Tasks" action="task_action"/>
+    </data>
+</odoo>

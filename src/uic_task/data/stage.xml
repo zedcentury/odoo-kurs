@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data noupdate="1">
+        <record id="new_stage" model="uic.task.stage">
+            <field name="name">New</field>
+            <field name="fold" eval="True"/>
+        </record>
+
+        <record id="in_progress_stage" model="uic.task.stage">
+            <field name="name">In Progress</field>
+            <field name="fold" eval="False"/>
+        </record>
+
+        <record id="done_stage" model="uic.task.stage">
+            <field name="name">Done</field>
+            <field name="fold" eval="False"/>
+        </record>
+    </data>
+</odoo>

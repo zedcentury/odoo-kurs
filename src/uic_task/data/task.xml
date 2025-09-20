@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data noupdate="1">
+        <record id="play_computer_task" model="uic.task">
+            <field name="name">Play Computer</field>
+            <field name="plan_hours" eval="8"/>
+            <field name="stage_id" ref="uic_task.in_progress_stage"/>
+        </record>
+    </data>
+</odoo>
