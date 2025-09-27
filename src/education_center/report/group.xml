@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <template id="report_group_document">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="doc">
+                    <div class="page">
+                        <h1>
+                            <t t-esc="doc.name"/>
+                        </h1>
+
+                        <!--                    <ul>-->
+                        <!--                        <t t-foreach="doc.student_ids" t-as="student">-->
+                        <!--                            <li>-->
+                        <!--                                <t t-esc="student.first_name"/> <t t-esc="student.last_name"/>-->
+                        <!--                            </li>-->
+                        <!--                        </t>-->
+                        <!--                    </ul>-->
+
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Student First Name</th>
+                                    <th>Student Last Name</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="doc.student_ids" t-as="student">
+                                    <t t-if="student.age > 18">
+                                        <tr>
+                                            <td>
+                                                <t t-esc="student.first_name"/>
+                                            </td>
+                                            <td>
+                                                <t t-esc="student.last_name"/>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                    <t t-else="">
+                                        <tr>
+                                            <td colspan="2">
+                                                Bu o'quvchining yoshi 18dan kichik
+                                            </td>
+                                        </tr>
+                                    </t>
+                                </t>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <style>
+                        .page {
+                            height: 100vh;
+                        }
+
+                        .table, tr, th, td {
+                        border: 1px solid black;
+                        border-collapse: collapse;
+                        }
+                    </style>
+                </t>
+            </t>
+        </template>
+
+        <record id="action_group_report" model="ir.actions.report">
+            <field name="name">Group Report</field>
+            <field name="model">ec.group</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">education_center.report_group_document</field>
+            <field name="report_file">education_center.report_group_document</field>
+            <field name="print_report_name">'Group - %s' % object.name</field>
+            <field name="binding_model_id" ref="model_ec_group"/>
+            <field name="binding_type">report</field>
+        </record>
+
+        <record id="action_group_report2" model="ir.actions.report">
+            <field name="name">Group Report2</field>
+            <field name="model">ec.group</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">education_center.report_group_document</field>
+            <field name="report_file">education_center.report_group_document</field>
+            <field name="print_report_name">'Group - %s' % object.name</field>
+            <field name="binding_model_id" ref="model_ec_group"/>
+            <field name="binding_type">report</field>
+        </record>
+    </data>
+</odoo>
