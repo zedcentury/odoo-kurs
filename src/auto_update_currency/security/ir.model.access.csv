@@ -1,0 +1,2 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_auto_update_currency_auto_update_currency,auto_update_currency.auto_update_currency,model_auto_update_currency_auto_update_currency,base.group_user,1,1,1,1

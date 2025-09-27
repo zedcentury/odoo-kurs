@@ -1,0 +1,60 @@
+<odoo>
+  <data>
+    <!-- explicit list view definition -->
+<!--
+    <record model="ir.ui.view" id="auto_update_currency.list">
+      <field name="name">auto_update_currency list</field>
+      <field name="model">auto_update_currency.auto_update_currency</field>
+      <field name="arch" type="xml">
+        <list>
+          <field name="name"/>
+          <field name="value"/>
+          <field name="value2"/>
+        </list>
+      </field>
+    </record>
+-->
+
+    <!-- actions opening views on models -->
+<!--
+    <record model="ir.actions.act_window" id="auto_update_currency.action_window">
+      <field name="name">auto_update_currency window</field>
+      <field name="res_model">auto_update_currency.auto_update_currency</field>
+      <field name="view_mode">list,form</field>
+    </record>
+-->
+
+    <!-- server action to the one above -->
+<!--
+    <record model="ir.actions.server" id="auto_update_currency.action_server">
+      <field name="name">auto_update_currency server</field>
+      <field name="model_id" ref="model_auto_update_currency_auto_update_currency"/>
+      <field name="state">code</field>
+      <field name="code">
+        action = {
+          "type": "ir.actions.act_window",
+          "view_mode": "list,form",
+          "res_model": model._name,
+        }
+      </field>
+    </record>
+-->
+
+    <!-- Top menu item -->
+<!--
+    <menuitem name="auto_update_currency" id="auto_update_currency.menu_root"/>
+-->
+    <!-- menu categories -->
+<!--
+    <menuitem name="Menu 1" id="auto_update_currency.menu_1" parent="auto_update_currency.menu_root"/>
+    <menuitem name="Menu 2" id="auto_update_currency.menu_2" parent="auto_update_currency.menu_root"/>
+-->
+    <!-- actions -->
+<!--
+    <menuitem name="List" id="auto_update_currency.menu_1_list" parent="auto_update_currency.menu_1"
+              action="auto_update_currency.action_window"/>
+    <menuitem name="Server to list" id="auto_update_currency" parent="auto_update_currency.menu_2"
+              action="auto_update_currency.action_server"/>
+-->
+  </data>
+</odoo>
